@@ -1,0 +1,20 @@
+.auth-header { border-bottom: 1px solid var(--rub); background: var(--bijela); }
+.auth-header__inner { display: flex; align-items: center; height: 93px; max-width: 1440px; margin: 0 auto; padding: 16px 122px; }
+
+.auth-page { min-height: 100vh; display: flex; flex-direction: column; }
+.auth-page__main { flex: 1; display: flex; justify-content: center; align-items: flex-start; padding: 73px 20px 100px; }
+.auth-card {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  padding: 48px;
+  border: 1px solid var(--rub);
+  border-radius: 20px;
+  background: var(--bijela);
+}
+
+@media (max-width: 900px) {
+  .auth-header__inner { height: 58px; padding: 10px 31px; }
+  .auth-page__main { padding: 40px 30px 60px; }
+  .auth-card { width: 100%; max-width: 330px; gap: 32px; padding: 24px 16px; }
+}

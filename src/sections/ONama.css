@@ -1,0 +1,34 @@
+.onama { position: relative; overflow: hidden; min-height: 1024px; }
+.onama__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 146px;
+  padding-bottom: 147px;
+}
+.onama__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 48px;
+  width: 564px;
+  flex-shrink: 0;
+}
+.onama__copy { max-width: 503px; display: flex; flex-direction: column; gap: 25px; }
+.onama__illu { width: 647px; height: auto; flex-shrink: 1; min-width: 0; }
+
+@media (max-width: 1280px) {
+  .onama__text { width: 46%; }
+  .onama__illu { width: 50%; }
+}
+
+@media (max-width: 900px) {
+  .onama { min-height: 0; }
+  .onama__inner { flex-direction: column; padding-top: 26px; padding-bottom: 60px; }
+  .onama__text { width: 100%; gap: 32px; }
+  .onama__copy { gap: 22px; }
+  .onama__illu { display: none; } /* na mobitelu je ilustracija u heroju */
+}

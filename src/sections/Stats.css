@@ -1,0 +1,74 @@
+.stats { position: relative; overflow: hidden; height: 1023px; }
+
+/* Okvir "stats animation" iz Figme: 1236 × 483, crvena kartica na (454, 52) */
+.stats__deck {
+  position: absolute;
+  left: 50%;
+  top: 270px;
+  width: 1236px;
+  height: 483px;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+.stat-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 328px;
+  height: 432px;
+  border-radius: 25px;
+  color: var(--bijela);
+}
+.stats__deck .stat-card {
+  position: absolute;
+  left: 454px;
+  top: 52px;
+  transition: transform .3s ease-out;
+}
+.stat-card--plava { background: var(--plava); }
+.stat-card--zuta { background: var(--zuta); }
+.stat-card--crvena { background: var(--crvena); }
+
+/* Špil: plava lijevo iza (‑9°), žuta desno iza (+9°), crvena na vrhu */
+.stats__deck .stat-card--plava { z-index: 1; transform: translate(-28px, -28px) rotate(-9deg); }
+.stats__deck .stat-card--zuta { z-index: 2; transform: translate(29px, -23px) rotate(9deg); }
+.stats__deck .stat-card--crvena { z-index: 3; }
+
+/* Hover: kartice se poravnaju u red – plava (0), crvena (434), žuta (868) */
+.stats__deck:hover .stat-card--plava { transform: translate(-454px, -52px); }
+.stats__deck:hover .stat-card--crvena { transform: translate(-20px, -52px); }
+.stats__deck:hover .stat-card--zuta { transform: translate(414px, -52px); }
+
+.stat-card__content { display: flex; flex-direction: column; gap: 10px; width: 200px; }
+.stat-card__num { font-weight: 700; font-size: 64px; line-height: 1.1; }
+.stat-card__label { font-weight: 600; font-size: 20px; line-height: 1.1; max-width: 200px; }
+
+/* "4.8" → "4.8☆" u hover stanju */
+.stats__deck .stat-card__star { display: none; }
+.stats__deck:hover .stat-card__star { display: inline; }
+
+.stats__mobile { display: none; }
+
+@media (max-width: 1300px) {
+  .stats__deck { transform: translateX(-50%) scale(.85); }
+}
+
+@media (max-width: 900px) {
+  .stats { height: auto; padding: 100px 0 110px; }
+  .stats__deck { display: none; }
+  .stats__mobile {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .stats__mobile .stat-card { width: 236px; height: auto; padding: 48px 34px; }
+  .stats__mobile .stat-card__content { width: auto; }
+  .stats__mobile .stat-card__num { font-size: 48px; }
+  .stats__mobile .stat-card__label { font-size: 16px; }
+}

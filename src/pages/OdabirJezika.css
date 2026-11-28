@@ -1,0 +1,47 @@
+.odabir-main { padding-top: 114px; }
+.odabir { align-items: center; width: 806px; max-width: 100%; }
+.odabir__head { position: relative; width: 100%; }
+.odabir__title { font-family: var(--font-roboto); font-weight: 700; font-size: 42px; line-height: 1.1; color: var(--tekst-tamni); }
+.odabir__error { position: absolute; top: calc(100% + 8px); left: 0; font-size: 10px; color: var(--crvena); }
+
+.odabir__jezici { display: flex; align-items: center; gap: 64px; }
+.odabir-jezik {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 142px;
+  padding: 10px;
+  border: 1px solid transparent;
+  border-radius: 18px;
+}
+.odabir-jezik img { width: 132px; height: 132px; border-radius: 50%; object-fit: cover; }
+.odabir-jezik span { font-weight: 600; font-size: 20px; line-height: 1.1; color: var(--crna); }
+.odabir-jezik.is-selected { border-color: var(--plava); }
+
+.odabir__bottom { position: relative; display: flex; flex-direction: column; gap: 20px; width: 708px; max-width: 100%; padding-bottom: 72px; }
+.odabir__selects { display: flex; justify-content: space-between; gap: 48px; }
+.odabir__selects .field { width: 330px; }
+.odabir__selects .field__input { height: 56px; }
+.odabir__skip {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  font-family: var(--font-roboto);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--link);
+}
+
+@media (max-width: 900px) {
+  .odabir-main { padding-top: 40px; }
+  .odabir__title { font-size: 24px; }
+  .odabir__jezici { gap: 4px; justify-content: space-between; width: 100%; }
+  .odabir-jezik { width: 94px; padding: 6px; gap: 10px; }
+  .odabir-jezik img { width: 80px; height: 80px; }
+  .odabir-jezik span { font-size: 14px; }
+  .odabir__selects { flex-direction: column; gap: 20px; }
+  .odabir__selects .field { width: 100%; }
+  .odabir__selects .field__input { height: 48px; }
+  .odabir__bottom { padding-bottom: 40px; }
+}

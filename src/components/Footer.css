@@ -1,0 +1,49 @@
+.footer { background: var(--plava); }
+.footer__dark {
+  position: relative;
+  overflow: hidden;
+  min-height: 256px;
+  border-radius: 50px 0 0 0;
+  background: var(--crna);
+  color: var(--bijela);
+}
+.footer__illu { position: absolute; right: -0.34%; bottom: 0; width: 463px; height: 256px; max-width: none; }
+.footer__content { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 48px; max-width: 710px; padding: 47px 0 40px; }
+.footer__top { display: flex; align-items: center; gap: 48px; height: 40px; padding-left: 8px; }
+.footer__top .logo img { width: 113px; height: auto; }
+.footer__menu { display: flex; justify-content: flex-end; gap: 16px; flex: 1; }
+.footer__menu a {
+  padding: 12px 8px;
+  font-family: var(--font-roboto);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1;
+  transition: color .3s ease-out;
+}
+/* Hover iz Figme (Menu-item): bijela → plava, Smart animate 300 ms */
+.footer__menu a:hover { color: var(--plava); }
+.footer__line { margin: 0; border: 0; height: 1px; background: var(--linija); }
+.footer__bottom { display: flex; align-items: flex-start; gap: 48px; padding: 0 8px; height: 24px; font-family: var(--font-roboto); font-size: 14px; line-height: 1.4; }
+.footer__social { display: flex; gap: 16px; justify-content: flex-end; flex: 1; }
+/* Hover iz Figme (icon): bijela → plava */
+.footer__social a { display: flex; color: var(--bijela); }
+.footer__social a:hover { color: var(--plava); }
+.footer__icon { width: 24px; height: 24px; }
+
+@media (max-width: 1100px) {
+  .footer__content { max-width: calc(100% - 420px); }
+  .footer__top { flex-wrap: wrap; height: auto; }
+  .footer__menu { justify-content: flex-start; flex-wrap: wrap; }
+}
+
+@media (max-width: 900px) {
+  .footer__dark { border-radius: 30px 0 0 0; }
+  .footer__illu { width: 251px; height: auto; right: -60px; }
+  .footer__content { max-width: none; gap: 20px; padding: 54px 0 32px; }
+  .footer__top { flex-direction: column; align-items: flex-start; gap: 24px; padding-left: 0; }
+  .footer__top .logo img { width: 96px; }
+  .footer__menu { max-width: 220px; gap: 0; }
+  .footer__menu a { padding: 12px 8px 12px 0; margin-right: 12px; font-size: 14px; }
+  .footer__bottom { flex-direction: column; gap: 24px; height: auto; padding: 0; font-size: 12px; }
+  .footer__social { justify-content: flex-start; }
+}

@@ -1,0 +1,38 @@
+.jezici { position: relative; overflow: hidden; min-height: 846px; /* sljedeća sekcija u Figmi kreće na 846px */ }
+.jezici__inner { position: relative; z-index: 1; padding-top: 173px; padding-bottom: 120px; }
+.jezici__list {
+  display: flex;
+  justify-content: center;
+  gap: 133px;
+  margin: 132px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.jezik {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  width: 232px;
+}
+.jezik__flag {
+  width: 223px;
+  height: 223px;
+  border-radius: 50%;
+  object-fit: cover;
+  transition: transform 50ms ease-out;
+}
+/* Hover iz Figme: zastava naraste s 223 na 250 px i nagne se 9° (Smart animate 50 ms) */
+.jezik:hover .jezik__flag { transform: scale(1.121) rotate(-9deg); }
+.jezik__name { font-weight: 600; font-size: 36px; line-height: 1.1; text-align: center; }
+
+@media (max-width: 1180px) { .jezici__list { gap: 60px; } }
+
+@media (max-width: 900px) {
+  .jezici { min-height: 0; }
+  .jezici__inner { padding-top: 60px; padding-bottom: 60px; }
+  .jezici__list { flex-direction: column; align-items: center; gap: 64px; margin-top: 67px; }
+  .jezik { width: 115px; gap: 32px; }
+  .jezik__flag { width: 115px; height: 115px; }
+  .jezik__name { font-size: 20px; }
+}

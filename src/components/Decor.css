@@ -1,0 +1,22 @@
+.decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.decor > * { position: absolute; display: block; }
+.decor__dot { border-radius: 50%; background: currentColor; transform: scaleX(var(--flip, 1)); }
+.decor__arc {
+  overflow: visible;
+  pointer-events: auto;
+  transform: scaleX(var(--flip, 1));
+  transition: transform .15s ease-out;
+}
+.decor__arc:hover { transform: scaleX(var(--flip, 1)) rotate(var(--rot)); }
+
+@media (max-width: 900px) {
+  /* na mobitelu zadržavamo samo diskretne točkice, kao u mobilnom dizajnu */
+  .decor__arc { width: 58px !important; }
+  .decor__dot { width: 12px !important; }
+  .decor--mid { display: none !important; }
+}

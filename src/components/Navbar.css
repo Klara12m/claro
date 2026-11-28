@@ -1,0 +1,126 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bijela);
+}
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 18px var(--gutter);
+  height: 93px;
+}
+
+.logo { display: inline-flex; align-items: center; gap: 12px; }
+.logo__mark { width: 46px; height: 46px; }
+.logo__text { width: 108px; height: 36px; }
+.logo--small { gap: 4px; }
+.logo--small .logo__mark { width: 28px; height: 28px; }
+.logo--small .logo__text { width: 66px; height: 22px; }
+
+.navbar__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  width: 569px;
+  height: 57px;
+  padding: 9px 30px;
+}
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.25;
+  color: var(--crna);
+  white-space: nowrap;
+}
+/* Hover boje iz Figme (instant) */
+.nav-link--onama:hover, .nav-link--projekti:hover { color: var(--zuta); }
+.nav-link--faq:hover { color: var(--plava); }
+.nav-dd--jezici:hover .nav-link { color: var(--plava); }
+.nav-dd--programi:hover .nav-link { color: var(--crvena); }
+
+/* Strelica: 13 × 8, na hover se spusti 7 px i preuzme boju teksta */
+.nav-chevron { width: 13px; height: 8px; margin: 4px 5px 0 5px; }
+.nav-dd:hover .nav-chevron { transform: translateY(7px); }
+
+/* Dropdown – krug ispod stavke, pojavi se kad je miš iznad stavke */
+.nav-dd { position: relative; }
+.nav-dd__circle {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  border-radius: 50%;
+  color: var(--bijela);
+  font-weight: 600;
+  font-size: 20px;
+  transform: translateX(-50%);
+  opacity: 0;
+  visibility: hidden;
+}
+.nav-dd:hover .nav-dd__circle, .nav-dd:focus-within .nav-dd__circle { opacity: 1; visibility: visible; }
+.nav-dd__circle a { white-space: nowrap; }
+.nav-dd--jezici .nav-dd__circle { width: 196px; height: 196px; background: var(--plava); align-items: flex-start; padding-left: 52px; }
+.nav-dd--programi .nav-dd__circle { width: 311px; height: 311px; background: var(--crvena); }
+
+.navbar__actions { display: flex; align-items: center; gap: 16px; }
+.navbar__search { width: 55px; height: 57px; border-radius: 18px; background: var(--zuta); }
+.navbar__search:hover { background: rgba(242, 191, 59, .75); }
+.navbar__search img { width: 55px; height: 57px; }
+.navbar__login { padding: 8px 50px 9px; }
+
+.navbar__burger { display: none; }
+.m-menu { display: none; }
+
+@media (max-width: 1180px) {
+  .navbar__nav { width: auto; gap: 20px; padding: 9px 0; }
+  .nav-link { font-size: 17px; }
+  .navbar__login { padding: 8px 28px 9px; }
+}
+
+@media (max-width: 900px) {
+  .navbar__inner { height: 58px; padding: 10px 31px; }
+  .navbar__nav, .navbar__actions { display: none; }
+  .navbar__burger { display: block; }
+  .navbar__burger img { width: 32px; height: 32px; padding: 4px; }
+  .logo { gap: 4px; }
+  .logo__mark { width: 28px; height: 28px; }
+  .logo__text { width: 66px; height: 22px; }
+
+  .m-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    position: absolute;
+    top: 58px;
+    left: 31px;
+    right: 31px;
+    padding: 24px 20px;
+    box-shadow: 0 12px 32px rgba(41, 31, 30, .18);
+    border-radius: 18px;
+    background: var(--plava);
+    color: var(--bijela);
+    font-size: 14px;
+  }
+  .m-menu__group { display: flex; flex-direction: column; gap: 12px; }
+  .m-menu__link { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; color: var(--bijela); padding: 4px 0; }
+  .m-menu__link .nav-chevron { width: 10px; height: 6px; margin: 0; }
+  .m-menu__group.is-open .m-menu__link .nav-chevron { transform: scaleY(-1); }
+  .m-menu__sub { font-weight: 300; padding: 6px 0; }
+  .m-menu__login {
+    margin-left: -5px; margin-top: 4px;
+    padding: 5px; border-radius: 8px;
+    background: var(--bijela); color: var(--crvena); font-weight: 600; font-size: 14px;
+  }
+}

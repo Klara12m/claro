@@ -1,0 +1,58 @@
+.faq { background: var(--plava); }
+.faq__panel {
+  position: relative;
+  overflow: hidden;
+  min-height: 1024px;
+  background: var(--bijela);
+  border-radius: 0 0 50px 50px;
+}
+.faq__inner { position: relative; z-index: 1; padding-top: 142px; padding-bottom: 120px; }
+.faq__row { display: flex; align-items: flex-start; gap: 94px; margin-top: 48px; }
+
+.faq__illu { position: relative; flex: 0 0 581px; height: 551px; overflow: hidden; }
+.faq__illu img { position: absolute; left: 0; top: -67px; width: 581px; height: 657px; }
+
+.faq__right { display: flex; flex-direction: column; align-items: center; gap: 72px; flex: 0 1 523px; }
+.faq__list { display: flex; flex-direction: column; gap: 24px; width: 100%; margin: 0; padding: 0; list-style: none; }
+
+.faq-item {
+  border: 1px solid var(--rub);
+  border-radius: 18px;
+  background: var(--bijela);
+}
+.faq-item__q {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 16px;
+  text-align: left;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.1;
+  color: var(--tekst-tamni);
+}
+.faq-item__q span { flex: 1; }
+.faq-item__q img { flex: 0 0 24px; transition: transform .3s ease-out; }
+.faq-item.is-open .faq-item__q img { transform: scaleY(-1); }
+.faq-item__a { padding: 0 16px 16px; font-size: 16px; line-height: 1.4; color: #697077; }
+
+.faq__cta { display: flex; flex-direction: column; align-items: center; gap: 40px; text-align: center; }
+
+@media (max-width: 1280px) {
+  .faq__row { gap: 48px; }
+  .faq__illu { flex-basis: 45%; }
+  .faq__illu img { width: 100%; height: auto; }
+}
+
+@media (max-width: 900px) {
+  .faq__panel { min-height: 0; }
+  .faq__inner { padding-top: 60px; padding-bottom: 80px; }
+  .faq__row { flex-direction: column; align-items: stretch; gap: 40px; margin-top: 8px; }
+  .faq__illu { flex: none; width: 100%; max-width: 327px; height: auto; overflow: visible; }
+  .faq__illu img { position: static; width: 100%; height: auto; }
+  .faq__right { flex: none; width: 100%; gap: 40px; }
+  .faq__list { gap: 16px; }
+  .faq-item__q { font-size: 16px; padding: 14px; }
+  .faq__cta { gap: 34px; }
+}

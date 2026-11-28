@@ -1,0 +1,86 @@
+@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource/roboto/400.css';
+@import '@fontsource/roboto/500.css';
+@import '@fontsource/roboto/700.css';
+
+/* Tokeni iz Figme */
+:root {
+  --plava: #468db9;
+  --crvena: #f64740;
+  --zuta: #f2bf3b;
+  --crna: #291f1e;
+  --bijela: #ffffff;
+  --siva: #7d7d7d;
+  --rub: #dde1e6;          /* CoolGray/20 */
+  --tekst-tamni: #21272a;  /* CoolGray/90 */
+  --linija: #c1c7cd;       /* CoolGray/30 */
+  --link: #001d6c;         /* Primary/90 */
+
+  --font: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-roboto: 'Roboto', system-ui, sans-serif;
+
+  --container: 1198px;     /* 1440 − 2 × 121 */
+  --gutter: 121px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--crna);
+  background: var(--bijela);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p { margin: 0; }
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+/* Tipografija (Figma text styles) */
+.heading-big { font-weight: 800; font-size: 96px; line-height: 1.25; color: var(--plava); }
+.heading-1 { font-weight: 700; font-size: 42px; line-height: 1.1; }
+.heading-2 { font-weight: 700; font-size: 20px; line-height: 1.1; }
+.tekst { font-weight: 400; font-size: 18px; line-height: 1.4; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+@media (max-width: 1280px) {
+  :root { --gutter: 64px; }
+  .heading-big { font-size: 72px; }
+}
+
+@media (max-width: 900px) {
+  :root { --gutter: 30px; }
+  .heading-big { font-size: 32px; line-height: 1.2; }
+  .heading-1 { font-size: 24px; }
+  .tekst { font-size: 16px; }
+}
+
+/* Jednobojne ikone koje mijenjaju boju na hover (boja = currentColor) */
+.icon-mask {
+  display: inline-block;
+  flex-shrink: 0;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+/* Scroll do sekcije ne smije završiti ispod sticky navbara */
+section[id] { scroll-margin-top: 93px; }
+@media (max-width: 900px) { section[id] { scroll-margin-top: 58px; } }

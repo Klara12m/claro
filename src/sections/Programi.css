@@ -1,0 +1,103 @@
+.programi { position: relative; padding: 125px 0 0; }
+.programi__top { display: flex; align-items: center; justify-content: space-between; height: 55px; max-width: 1220px; }
+
+.programi__filter-btn {
+  display: grid;
+  place-items: center;
+  width: 55px;
+  height: 55px;
+  border: 1px solid var(--siva);
+  border-radius: 18px;
+  background: var(--bijela);
+  color: var(--siva);
+}
+/* Hover / odabrano iz Figme: rub i ikona #7D7D7D → #4F3D3C */
+.programi__filter-btn:hover, .programi__filter-btn.is-active { border-color: #4f3d3c; color: #4f3d3c; }
+.programi__filter-icon { width: 25px; height: 28px; }
+
+.programi__filters { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.filter-chip {
+  padding: 8px;
+  border: 1px solid var(--siva);
+  border-radius: 18px;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--siva);
+}
+.filter-chip.is-active { background: var(--plava); border-color: var(--plava); color: var(--bijela); }
+
+/* Horizontalni scroll kartica – kreće od lijevog ruba sadržaja, odlazi do ruba ekrana */
+.programi__track {
+  display: flex;
+  gap: 56px;
+  margin-top: 32px;
+  padding: 0 var(--gutter);
+  padding-left: max(var(--gutter), calc((100vw - 1440px) / 2 + var(--gutter)));
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: max(var(--gutter), calc((100vw - 1440px) / 2 + var(--gutter)));
+  scrollbar-width: none;
+}
+.programi__track::-webkit-scrollbar { display: none; }
+
+.program-card {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 345px;
+  height: 597px;
+  overflow: hidden;
+  border: 1px solid var(--plava);
+  border-radius: 25px;
+  background: var(--bijela);
+  scroll-snap-align: start;
+}
+.program-card--zuta { border-color: var(--zuta); }
+.program-card--plava { border-color: var(--plava); }
+.program-card--crvena { border-color: var(--crvena); }
+
+.program-card__img { flex: 0 0 379px; overflow: hidden; border-radius: 25px; }
+.program-card__img img { width: 100%; height: auto; transform-origin: 50% 66.7%; transition: transform 50ms ease-out; }
+/* Hover iz Figme: ilustracija se uveća 345 → 371 px unutar kartice (Smart animate 50 ms) */
+.program-card:hover .program-card__img img { transform: scale(1.075); }
+
+.program-card__body { display: flex; flex-direction: column; padding: 24px; }
+.program-card__cat { font-weight: 500; font-size: 16px; line-height: 1.1; color: var(--siva); text-transform: uppercase; }
+.program-card__title { margin-top: 16px; white-space: pre-line; }
+.program-card__desc { margin-top: 12px; font-size: 18px; line-height: 1.4; color: var(--crna); }
+
+.programi__arrows { display: flex; gap: 21px; margin-top: 32px; }
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 42px;
+  background: rgba(70, 141, 185, .5);
+  transition: background-color .3s ease-out;
+}
+/* Hover iz Figme: plava 50 % → 100 % (Smart animate 300 ms) */
+.arrow:hover { background: var(--plava); }
+.arrow img { width: 38px; height: 38px; }
+.arrow--left img { transform: scaleX(-1); }
+
+.programi__dots { display: none; }
+
+@media (max-width: 900px) {
+  .programi { padding: 60px 0 40px; }
+  .programi__filter-btn { width: 40px; height: 40px; border-radius: 12px; }
+  .programi__filter-icon { width: 20px; height: 22px; }
+  .filter-chip { font-size: 12px; }
+  .programi__track { gap: 24px; margin-top: 50px; padding-left: 52px; scroll-padding-left: 52px; }
+  .program-card { flex-basis: 244px; height: 504px; }
+  .program-card__img { flex-basis: 275px; }
+  .program-card__body { padding: 24px 22px; }
+  .program-card__cat { font-size: 14px; text-transform: none; }
+  .program-card__title { font-size: 18px; margin-top: 12px; }
+  .program-card__desc { font-size: 16px; }
+  .programi__arrows { display: none; }
+  .programi__dots { display: flex; justify-content: center; gap: 15px; margin-top: 24px; }
+  .programi__dots span { width: 13px; height: 13px; border-radius: 50%; background: #b9b9b9; transition: background-color .2s; }
+  .programi__dots span.is-active { background: var(--siva); }
+}

@@ -1,0 +1,38 @@
+.projekti { padding-top: 130px; }
+.projekti__panel {
+  position: relative;
+  overflow: hidden;
+  min-height: 512px;
+  border-radius: 30px;
+  background: var(--zuta);
+}
+.projekti__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 50px;
+  padding-top: 120px;
+  padding-bottom: 120px;
+}
+.projekti__copy { display: flex; flex-direction: column; gap: 48px; max-width: 952px; color: var(--crna); }
+.projekti__text { max-width: 714px; display: flex; flex-direction: column; gap: 25px; }
+.projekti__uzorak {
+  position: absolute;
+  left: 61.32%;
+  top: 61px;
+  width: 583px;
+  height: auto;
+}
+.projekti__dot { position: absolute; left: 91.94%; top: 19.92%; width: 16px; }
+
+@media (max-width: 900px) {
+  .projekti { padding-top: 0; }
+  .projekti__panel { border-radius: 0; min-height: 478px; }
+  .projekti__content { flex-direction: column; gap: 32px; padding-top: 48px; padding-bottom: 48px; }
+  .projekti__copy { gap: 32px; }
+  .projekti__text { gap: 22px; }
+  .projekti__uzorak { left: auto; right: -40px; top: auto; bottom: -20px; width: 240px; }
+  .projekti__dot { display: none; }
+}
